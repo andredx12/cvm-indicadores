@@ -1,0 +1,44 @@
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "43 11 * * 2" # toda terça, a CVM atualiza os arquivos aos domingos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Testes
+        run: pytest -q
+
+      - name: Rodar pipeline
+        run: python -u src/pipeline.py
+
+      - name: Publicar dados
+        run: |
+          gh release view dados > /dev/null 2>&1 || gh release create dados \
+            --title "Dados atualizados" \
+            --notes "Indicadores trimestrais das empresas abertas, a partir dos dados da CVM."
+          gh release upload dados data/gold/cvm.duckdb --clobber
