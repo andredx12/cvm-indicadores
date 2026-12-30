@@ -9,7 +9,7 @@ from qualidade import conferir
 RAIZ = Path(__file__).parents[1]
 PASTA_RAW = RAIZ / "data" / "raw"
 BANCO = RAIZ / "data" / "gold" / "cvm.duckdb"
-TABELAS_FINAIS = ("dim_empresa", "fato_indicador", "resumo_trimestral")
+TABELAS_FINAIS = ("dim_empresa", "fato_indicador", "painel_empresa", "resumo_trimestral")
 
 
 def transformar(con, pasta_raw):

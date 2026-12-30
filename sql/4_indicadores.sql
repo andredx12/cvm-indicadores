@@ -40,8 +40,8 @@ SELECT
     CASE WHEN r.receita > 0 THEN r.lucro_liquido / r.receita END         AS margem_liquida,
     CASE WHEN b.passivo_circulante > 0
          THEN b.ativo_circulante / b.passivo_circulante END              AS liquidez_corrente,
-    -- opera no azul, mas o resultado financeiro come tudo
+    -- opera no azul, mas o resultado financeiro (juros e câmbio) come tudo
     r.resultado_operacional > 0
-        AND r.resultado_operacional + r.resultado_financeiro < 0         AS consumido_por_juros
+        AND r.resultado_operacional + r.resultado_financeiro < 0         AS consumido_pelo_financeiro
 FROM resultado r
 JOIN balanco b USING (cnpj, fim);

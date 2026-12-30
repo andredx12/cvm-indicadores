@@ -46,12 +46,12 @@ def test_divida_liquida_e_liquidez(cvm):
     assert buscar(con, "liquidez_corrente")["2024T4"] == 2
 
 
-def test_marca_quem_perde_o_resultado_nos_juros(cvm):
+def test_marca_quem_perde_o_lucro_no_financeiro(cvm):
     cvm.ano_completo("A", operacional=10, financeiro=-2)
     cvm.ano_completo("B", operacional=10, financeiro=-15)
     con = cvm.rodar()
-    assert buscar(con, "consumido_por_juros", "A")["2024T1"] is False
-    assert buscar(con, "consumido_por_juros", "B")["2024T1"] is True
+    assert buscar(con, "consumido_pelo_financeiro", "A")["2024T1"] is False
+    assert buscar(con, "consumido_pelo_financeiro", "B")["2024T1"] is True
 
 
 def test_sem_receita_nao_tem_margem_nem_entra_no_painel(cvm):
