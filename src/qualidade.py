@@ -29,7 +29,7 @@ SOMA_TRIMESTRES = """
 
 def conferir(con):
     def valor(sql):
-        return con.execute(sql).fetchone()[0] or 0
+        return con.execute(sql).fetchall()[0][0] or 0
 
     conflitos, empresas = valor(CONFLITOS), valor(EMPRESAS)
     balanco, soma = valor(BALANCO), valor(SOMA_TRIMESTRES)

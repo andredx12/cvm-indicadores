@@ -37,8 +37,10 @@ def main():
     conferir(con)
     publicar(con, BANCO)
     for tabela in TABELAS_FINAIS:
-        print(f"{tabela}: {con.execute(f'SELECT count(*) FROM {tabela}').fetchone()[0]} linhas")
-    print(con.sql("SELECT * EXCLUDE fim FROM resumo_trimestral").df().to_string(index=False))
+        linhas = con.execute(f"SELECT count(*) FROM {tabela}").fetchall()[0][0]
+        print(f"{tabela}: {linhas} linhas")
+    resumo = con.execute("SELECT * EXCLUDE fim FROM resumo_trimestral ORDER BY trimestre").df()
+    print(resumo.to_string(index=False))
 
 
 if __name__ == "__main__":
