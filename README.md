@@ -75,7 +75,9 @@ pytest
 python src/pipeline.py
 ```
 
-O download tem cerca de 170 MB. Para rodar de novo sem baixar, use `python src/pipeline.py --sem-baixar`. Deixei a análise com os gráficos em [`notebooks/analise.ipynb`](notebooks/analise.ipynb).
+O download tem cerca de 170 MB. Para rodar de novo sem baixar, use `python src/pipeline.py --sem-baixar`. Deixei a análise com os gráficos em [`notebooks/analise.ipynb`](notebooks/analise.ipynb). Nela eu uso o banco pronto, sem baixar nada da CVM.
+
+**No Kaggle:** deixei o [notebook público](https://www.kaggle.com/code/andeklekkdk/indicadores-cvm-das-empresas-da-bolsa), já com os gráficos prontos para ver.
 
 ## Tecnologias que usei
 
