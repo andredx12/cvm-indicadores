@@ -1,16 +1,16 @@
 """Confiro os dados com regras da própria contabilidade."""
 
-# empresas com dois valores diferentes para a mesma conta, que ficam fora da análise
+# conto as empresas com dois valores diferentes para a mesma conta, que deixo fora da análise
 CONFLITOS = "SELECT count(DISTINCT cnpj) FROM conflitos"
 EMPRESAS = "SELECT count(DISTINCT cnpj) FROM contas"
 
-# ativo tem que ser igual a passivo mais patrimônio (tolero R$ 5 mil de arredondamento)
+# confiro se o ativo é igual a passivo mais patrimônio (tolero R$ 5 mil de arredondamento)
 BALANCO = """
     SELECT 100.0 * count(*) FILTER (abs(ativo - passivo_total) > 5000) / count(*)
     FROM fato_indicador
 """
 
-# a soma dos três trimestres informados tem que bater com o acumulado de 9 meses
+# confiro se a soma dos três trimestres informados bate com o acumulado de 9 meses
 SOMA_TRIMESTRES = """
     WITH soma AS (
         SELECT cnpj, year(fim) AS ano, conta, sum(valor) AS valor

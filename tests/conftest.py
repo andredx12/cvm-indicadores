@@ -42,7 +42,7 @@ class Fabrica:
             self.linha(f"{doc}_cia_aberta_BPP_con_{fim[:4]}.csv", cnpj, None, fim, conta, valor)
 
     def ano_completo(self, cnpj="A", **extra):
-        """Receita de 100, 110, 120 e 170 nos quatro trimestres de 2024."""
+        """Crio receita de 100, 110, 120 e 170 nos quatro trimestres de 2024."""
         self.resultado("itr", cnpj, "2024-01-01", "2024-03-31", 100, **extra)
         self.resultado("itr", cnpj, "2024-04-01", "2024-06-30", 110, **extra)
         self.resultado("itr", cnpj, "2024-01-01", "2024-06-30", 210, **extra)

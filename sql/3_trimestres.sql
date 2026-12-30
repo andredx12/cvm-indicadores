@@ -1,4 +1,4 @@
--- resultado por trimestre. Do 1º ao 3º a empresa já informa os 3 meses no ITR
+-- calculo o resultado por trimestre. Do 1º ao 3º a empresa já informa os 3 meses no ITR
 CREATE OR REPLACE TABLE resultado_trimestral AS
 WITH base AS (
     SELECT c.* FROM contas c JOIN dim_empresa USING (cnpj)

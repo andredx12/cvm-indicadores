@@ -5,7 +5,7 @@ import pipeline
 
 def test_pipeline_completo_publica_o_banco(cvm, tmp_path, monkeypatch, capsys):
     cvm.ano_completo()
-    cvm.rodar()  # grava os arquivos na pasta temporária
+    cvm.rodar()  # gravo os arquivos na pasta temporária
     banco = tmp_path / "gold" / "cvm.duckdb"
     monkeypatch.setattr(pipeline, "PASTA_RAW", cvm.pasta)
     monkeypatch.setattr(pipeline, "BANCO", banco)

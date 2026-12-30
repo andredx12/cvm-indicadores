@@ -7,9 +7,9 @@ from pathlib import Path
 import requests
 
 URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/{doc}/DADOS/{nome}.zip"
-# ITR é o trimestral e DFP é o anual
+# uso o ITR, que é trimestral, e o DFP, que é anual
 DOCUMENTOS = ("ITR", "DFP")
-# resultado, ativo e passivo, sempre no consolidado
+# pego resultado, ativo e passivo, sempre no consolidado
 DEMONSTRACOES = ("DRE_con", "BPA_con", "BPP_con")
 ANO_INICIAL = 2023
 

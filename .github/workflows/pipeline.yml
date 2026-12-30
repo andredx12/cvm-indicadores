@@ -40,5 +40,5 @@ jobs:
         run: |
           gh release view dados > /dev/null 2>&1 || gh release create dados \
             --title "Dados atualizados" \
-            --notes "Indicadores trimestrais das empresas abertas, a partir dos dados da CVM."
+            --notes "Calculo indicadores trimestrais das empresas abertas a partir dos dados da CVM. Atualizo toda semana."
           gh release upload dados data/gold/cvm.duckdb --clobber
