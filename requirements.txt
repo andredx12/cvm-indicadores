@@ -1,0 +1,5 @@
+requests
+pandas
+duckdb>=1.4
+matplotlib
+pytest
