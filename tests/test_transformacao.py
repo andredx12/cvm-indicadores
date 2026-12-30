@@ -76,8 +76,19 @@ def test_qualidade_barra_balanco_que_nao_fecha(cvm):
         conferir(cvm.rodar())
 
 
-def test_qualidade_barra_conta_repetida(cvm):
+def test_remove_linha_repetida_igual(cvm):
     cvm.ano_completo()
     cvm.resultado("itr", "A", "2024-01-01", "2024-03-31", 100)
-    with pytest.raises(ValueError, match="repetida"):
-        conferir(cvm.rodar())
+    con = cvm.rodar()
+    assert con.execute("SELECT count(*) FROM conflitos").fetchone() == (0,)
+    assert buscar(con, "receita")["2024T1"] == 100_000
+
+
+def test_empresa_com_valores_em_conflito_fica_de_fora(cvm):
+    cvm.ano_completo("A")
+    cvm.ano_completo("B")
+    cvm.resultado("itr", "B", "2024-01-01", "2024-03-31", 777)
+    con = cvm.rodar()
+    assert con.execute("SELECT cnpj FROM dim_empresa").fetchall() == [("A",)]
+    with pytest.raises(ValueError, match="conflito"):
+        conferir(con)
