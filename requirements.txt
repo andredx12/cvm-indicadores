@@ -1,5 +1,5 @@
 requests
 pandas
-duckdb>=1.4
+duckdb>=2
 matplotlib
 pytest
