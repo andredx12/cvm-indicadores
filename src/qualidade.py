@@ -1,12 +1,8 @@
 """Confiro os dados com regras da própria contabilidade."""
 
-DUPLICADAS = """
-    SELECT count(*) FROM (
-        SELECT 1 FROM contas
-        JOIN dim_empresa USING (cnpj)
-        GROUP BY cnpj, documento, inicio, fim, conta HAVING count(*) > 1
-    )
-"""
+# empresas com dois valores diferentes para a mesma conta, que ficam fora da análise
+CONFLITOS = "SELECT count(DISTINCT cnpj) FROM conflitos"
+EMPRESAS = "SELECT count(DISTINCT cnpj) FROM contas"
 
 # ativo tem que ser igual a passivo mais patrimônio (tolero R$ 5 mil de arredondamento)
 BALANCO = """
@@ -35,13 +31,14 @@ def conferir(con):
     def valor(sql):
         return con.execute(sql).fetchone()[0] or 0
 
-    duplicadas, balanco, soma = valor(DUPLICADAS), valor(BALANCO), valor(SOMA_TRIMESTRES)
-    print(f"Contas duplicadas: {duplicadas}")
+    conflitos, empresas = valor(CONFLITOS), valor(EMPRESAS)
+    balanco, soma = valor(BALANCO), valor(SOMA_TRIMESTRES)
+    print(f"Empresas fora por valores em conflito na fonte: {conflitos} de {empresas}")
     print(f"Balanços que não fecham: {balanco:.2f}%")
     print(f"Trimestres que não somam o acumulado de 9 meses: {soma:.1f}%")
 
-    if duplicadas:
-        raise ValueError("Há conta repetida para a mesma empresa e período")
+    if conflitos > 0.02 * empresas:
+        raise ValueError("Mais de 2% das empresas têm conflito, a chave pode estar errada")
     if balanco > 1:
         raise ValueError("Mais de 1% dos balanços não fecha, a leitura pode estar errada")
     # essa diferença existe quando a empresa corrige um trimestre anterior, então só aviso

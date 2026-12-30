@@ -10,7 +10,8 @@ WITH linhas AS (
     FROM read_csv(['{pasta}/*_BPA_con_*.csv', '{pasta}/*_BPP_con_*.csv'], delim = ';', quote = '',
                   header = true, all_varchar = true, encoding = 'latin-1', filename = true)
 )
-SELECT
+-- a CVM publica algumas linhas repetidas, o DISTINCT tira as cópias idênticas
+SELECT DISTINCT
     CNPJ_CIA                                    AS cnpj,
     DENOM_CIA                                   AS nome,
     CASE WHEN filename LIKE '%dfp_cia%' THEN 'DFP' ELSE 'ITR' END AS documento,
@@ -30,3 +31,10 @@ WHERE ORDEM_EXERC = 'ÚLTIMO' -- o PENÚLTIMO é o período do ano anterior, rep
   )
 -- se a empresa reapresentou o documento, vale a última versão
 QUALIFY rank() OVER (PARTITION BY cnpj, documento, fim ORDER BY versao DESC) = 1;
+
+-- quando a mesma conta aparece com dois valores diferentes, não dá para saber qual é o certo
+CREATE OR REPLACE TABLE conflitos AS
+SELECT cnpj, documento, inicio, fim, conta, count(*) AS valores
+FROM contas
+GROUP BY cnpj, documento, inicio, fim, conta
+HAVING count(*) > 1;
